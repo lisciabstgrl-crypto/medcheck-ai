@@ -1,0 +1,45 @@
+body.login-page{background:var(--blue-deep);display:flex;align-items:center;justify-content:center;min-height:100vh;overflow:hidden;position:relative}
+.bg-orb{position:fixed;border-radius:50%;filter:blur(60px);pointer-events:none;z-index:0}
+.orb1{width:380px;height:380px;background:radial-gradient(circle,rgba(193,18,31,.35) 0%,transparent 70%);top:-80px;right:-80px;animation:float 8s ease-in-out infinite}
+.orb2{width:500px;height:500px;background:radial-gradient(circle,rgba(102,155,188,.2) 0%,transparent 70%);bottom:-120px;left:-120px;animation:float 10s ease-in-out infinite reverse}
+.orb3{width:260px;height:260px;background:radial-gradient(circle,rgba(255,241,208,.08) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%)}
+.star-field{position:fixed;inset:0;pointer-events:none;z-index:0}
+.star{position:absolute;background:rgba(255,241,208,.6);border-radius:50%;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(1)}50%{opacity:.9;transform:scale(1.3)}}
+.deco-cross{position:fixed;color:rgba(255,241,208,.1);pointer-events:none;z-index:0;animation:float 6s ease-in-out infinite}
+.c1{top:15%;left:8%;font-size:36px;animation-delay:0s}
+.c2{top:70%;right:6%;font-size:24px;animation-delay:2s}
+.c3{top:40%;left:3%;font-size:18px;animation-delay:1s}
+.c4{top:20%;right:15%;font-size:48px;animation-delay:3s;color:rgba(193,18,31,.15)}
+
+.login-container{position:relative;z-index:1;width:100%;max-width:440px;padding:20px}
+.login-card{background:linear-gradient(145deg,rgba(255,253,247,.97) 0%,rgba(255,241,208,.95) 100%);border-radius:24px;padding:38px 34px;box-shadow:0 0 0 1px rgba(102,155,188,.25),0 24px 60px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.9);animation:fadeUp .6s ease both;backdrop-filter:blur(12px)}
+
+.logo-area{text-align:center;margin-bottom:22px}
+.logo-icon{width:66px;height:66px;background:linear-gradient(135deg,var(--red-dark),var(--red-mid));border-radius:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 13px;box-shadow:0 8px 24px rgba(193,18,31,.35),inset 0 1px 0 rgba(255,255,255,.15);animation:float 5s ease-in-out infinite;font-size:30px}
+.logo-text{font-family:var(--font-display);font-size:32px;font-weight:700;color:var(--blue-deep);letter-spacing:-.02em;line-height:1}
+.logo-ai{font-family:var(--font-mono);font-size:13px;font-weight:500;color:var(--red-mid);vertical-align:super;margin-left:2px;letter-spacing:.05em}
+.logo-tagline{font-family:var(--font-body);font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--blue-mid);text-transform:uppercase;margin-top:5px}
+
+.deco-bar{height:3px;background:linear-gradient(90deg,var(--red-dark),var(--red-mid),var(--blue-mid),var(--blue-deep));border-radius:2px;margin-bottom:22px;background-size:200% auto;animation:shimmer 3s linear infinite}
+
+.role-selector{display:flex;gap:8px;margin-bottom:22px;background:rgba(0,48,73,.06);padding:5px;border-radius:12px}
+.role-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 14px;border:none;border-radius:8px;font-family:var(--font-mono);font-size:12px;letter-spacing:.07em;font-weight:500;color:var(--text-mid);background:transparent;cursor:pointer;transition:all .22s}
+.role-btn.active{background:var(--white);color:var(--blue-deep);box-shadow:0 2px 10px var(--shadow-blue)}
+.role-icon{font-size:15px}
+
+.form-group{margin-bottom:16px;position:relative}
+.form-label{display:block;font-family:var(--font-body);font-size:11px;letter-spacing:.06em;color:var(--blue-deep);font-weight:800;margin-bottom:6px}
+.form-input{width:100%;padding:12px 15px;border:1.5px solid rgba(102,155,188,.4);border-radius:10px;font-family:var(--font-body);font-size:15px;font-weight:500;color:var(--text-dark);background:rgba(255,255,255,.8);outline:none;transition:all .22s}
+.form-input:focus{border-color:var(--blue-mid);background:var(--white);box-shadow:0 0 0 3px rgba(102,155,188,.2)}
+.form-input::placeholder{color:rgba(0,48,73,.3);font-style:italic}
+
+.hint-box{background:rgba(102,155,188,.12);border:1px solid rgba(102,155,188,.25);border-radius:8px;padding:8px 13px;font-family:var(--font-body);font-size:12px;font-weight:600;color:var(--blue-deep);display:flex;align-items:center;gap:7px;margin-bottom:14px}
+.error-msg{color:var(--red-mid);font-family:var(--font-mono);font-size:11px;margin-bottom:10px;min-height:16px;letter-spacing:.04em}
+
+.login-btn{width:100%;padding:14px 22px;background:linear-gradient(135deg,var(--blue-deep) 0%,#004d70 100%);color:var(--cream);border:none;border-radius:10px;font-family:var(--font-body);font-size:14px;font-weight:800;letter-spacing:.05em;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .25s;box-shadow:0 4px 16px rgba(0,48,73,.3)}
+.login-btn:hover{background:linear-gradient(135deg,#004060 0%,#005580 100%);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,48,73,.4)}
+.login-btn:active{transform:translateY(0)}
+.btn-arrow{transition:transform .2s}
+.login-btn:hover .btn-arrow{transform:translateX(4px)}
+.footer-note{text-align:center;font-family:var(--font-body);font-size:11px;font-weight:500;color:rgba(0,48,73,.5);margin-top:18px;letter-spacing:.06em}

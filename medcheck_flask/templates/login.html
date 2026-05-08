@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MedCheck AI — Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Nunito:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="login-page">
+
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <div class="bg-orb orb3"></div>
+  <div class="star-field" id="starField"></div>
+  <div class="deco-cross c1">✚</div>
+  <div class="deco-cross c2">✚</div>
+  <div class="deco-cross c3">✚</div>
+  <div class="deco-cross c4">+</div>
+
+  <div class="login-container">
+    <div class="login-card">
+
+      <div class="logo-area">
+        <div class="logo-icon">✚</div>
+        <h1 class="logo-text">MedCheck<span class="logo-ai">AI</span></h1>
+        <p class="logo-tagline">Intelligent Symptom Diagnosis System</p>
+      </div>
+
+      <div class="deco-bar"></div>
+
+      <div class="role-selector">
+        <button class="role-btn active" onclick="selectRole('patient', this)">
+          <span class="role-icon">👤</span><span>Patient</span>
+        </button>
+        <button class="role-btn" onclick="selectRole('admin', this)">
+          <span class="role-icon">🏥</span><span>Admin</span>
+        </button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">USERNAME</label>
+        <input type="text" id="username" class="form-input" placeholder="enter your username" autocomplete="off"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">PASSWORD</label>
+        <input type="password" id="password" class="form-input" placeholder="••••••••"/>
+      </div>
+
+      <div class="hint-box">
+        <span>💡</span>
+        <span id="hintText">Patient: <b>user / user123</b></span>
+      </div>
+
+      <div class="error-msg" id="errorMsg"></div>
+
+      <button class="login-btn" id="loginBtn" onclick="handleLogin()">
+        <span>ACCESS SYSTEM</span>
+        <span class="btn-arrow" id="btnArrow">→</span>
+      </button>
+
+      <p class="footer-note">MedCheck AI v2.0 · Flask + Groq · For informational purposes only</p>
+    </div>
+  </div>
+
+  <script>
+    // Star field
+    const sf = document.getElementById("starField");
+    for (let i = 0; i < 55; i++) {
+      const s = document.createElement("div");
+      s.className = "star";
+      s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;width:${Math.random()*3+1}px;height:${Math.random()*3+1}px`;
+      sf.appendChild(s);
+    }
+
+    // Shake animation
+    const style = document.createElement("style");
+    style.textContent = `
+      @keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+      @keyframes fadeOut{to{opacity:0;transform:translateY(-20px)}}
+    `;
+    document.head.appendChild(style);
+
+    let selectedRole = "patient";
+    function selectRole(role, btn) {
+      selectedRole = role;
+      document.querySelectorAll(".role-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("hintText").innerHTML =
+        role === "patient"
+          ? "Patient: <b>user / user123</b>"
+          : "Admin: <b>admin / admin123</b>";
+    }
+
+    async function handleLogin() {
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+      const errEl    = document.getElementById("errorMsg");
+      const btn      = document.getElementById("loginBtn");
+
+      errEl.textContent = "";
+      if (!username || !password) { errEl.textContent = "⚠ Please fill in all fields."; return; }
+
+      btn.disabled = true;
+      btn.querySelector("span").textContent = "VERIFYING...";
+
+      try {
+        const res  = await fetch("/api/auth/login", {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password }),
+        });
+        const data = await res.json();
+
+        if (!data.success) {
+          errEl.textContent = "⚠ " + data.error;
+          document.querySelector(".login-card").style.animation = "shake .4s ease";
+          setTimeout(() => document.querySelector(".login-card").style.animation = "", 450);
+          btn.disabled = false;
+          btn.querySelector("span").textContent = "ACCESS SYSTEM";
+          return;
+        }
+
+        // Success
+        document.querySelector(".login-card").style.animation = "fadeOut .35s ease forwards";
+        setTimeout(() => { window.location.href = "/dashboard"; }, 350);
+
+      } catch {
+        errEl.textContent = "⚠ Server error. Is Flask running?";
+        btn.disabled = false;
+        btn.querySelector("span").textContent = "ACCESS SYSTEM";
+      }
+    }
+
+    document.addEventListener("keydown", e => { if (e.key === "Enter") handleLogin(); });
+  </script>
+</body>
+</html>

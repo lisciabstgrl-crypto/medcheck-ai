@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MedCheck AI — Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Nunito:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+
+<!-- EMERGENCY BAR (sticky) -->
+<div class="emergency-bar">
+  <div class="emg-left">
+    <div class="emg-pulse"></div>
+    <span><b>EMERGENCY?</b> &nbsp;Chest pain, difficulty breathing, or loss of consciousness —</span>
+  </div>
+  <div class="emg-buttons">
+    <a href="tel:911"            class="emg-btn emg-btn-primary">📞 Call 911</a>
+    <a href="tel:+63117"         class="emg-btn emg-btn-secondary">🇵🇭 PH: 117</a>
+    <a href="tel:+63288888999"   class="emg-btn emg-btn-secondary">🏥 Red Cross</a>
+  </div>
+</div>
+
+<div class="app-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">✚</div>
+      <div>
+        <div class="sidebar-logo-text">MedCheck</div>
+        <div class="sidebar-logo-sub">AI SYSTEM v2.0</div>
+      </div>
+    </div>
+
+    <div class="sidebar-user-badge">
+      <div class="user-avatar" id="sidebarAvatar">👤</div>
+      <div class="user-info">
+        <div class="user-info-name" id="sidebarName">User</div>
+        <div class="user-info-role" id="sidebarRole">Patient</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <button class="nav-item" id="nav-dashboard" onclick="navigateTo('dashboard')">
+        <span class="nav-icon">🏠</span><span>Dashboard</span>
+      </button>
+      <button class="nav-item" id="nav-checker" onclick="navigateTo('checker')">
+        <span class="nav-icon">🩺</span><span>Symptom Checker</span>
+      </button>
+      <button class="nav-item" id="nav-history" onclick="navigateTo('history')">
+        <span class="nav-icon">📋</span><span>Medical History</span>
+      </button>
+      <div class="nav-section-label">System</div>
+      <button class="nav-item hidden" id="adminNavItem" onclick="navigateTo('admin')">
+        <span class="nav-icon">⚙️</span><span>Admin Panel</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button class="logout-btn" onclick="handleLogout()">
+        <span class="nav-icon">🚪</span><span>Log Out</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+    <div class="top-bar">
+      <div>
+        <div class="page-title" id="pageTitle">Dashboard</div>
+        <div class="page-subtitle" id="pageSubtitle">Overview & Quick Stats</div>
+      </div>
+      <div class="top-bar-right">
+        <div class="date-chip" id="currentDate"></div>
+        <div style="font-family:var(--font-body);font-size:13px;font-weight:600;color:var(--blue-mid)">Welcome, <strong id="topbarName"></strong></div>
+      </div>
+    </div>
+
+    <div class="content-area">
+
+      <!-- DASHBOARD PAGE -->
+      <section class="page-section" id="page-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card animate-up">
+            <div class="stat-icon stat-icon-blue">🩺</div>
+            <div class="stat-value" id="statChecks">—</div>
+            <div class="stat-label">Total Checks</div>
+          </div>
+          <div class="stat-card animate-up" style="animation-delay:.08s">
+            <div class="stat-icon stat-icon-cream">📅</div>
+            <div class="stat-value" id="statToday">—</div>
+            <div class="stat-label">Today</div>
+          </div>
+          <div class="stat-card animate-up" style="animation-delay:.16s">
+            <div class="stat-icon stat-icon-red">⚠️</div>
+            <div class="stat-value" id="statHighRisk">—</div>
+            <div class="stat-label">High Risk Flags</div>
+          </div>
+          <div class="stat-card animate-up" style="animation-delay:.24s">
+            <div class="stat-icon stat-icon-mid">🧬</div>
+            <div class="stat-value">32</div>
+            <div class="stat-label">Symptoms in DB</div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card animate-up" style="animation-delay:.1s">
+            <div class="card-header">
+              <span class="card-title">Recent Activity</span>
+              <button class="btn btn-ghost btn-sm" onclick="navigateTo('history')">View All</button>
+            </div>
+            <div class="card-body" id="recentActivity">
+              <div class="ai-thinking"><div class="thinking-dots"><div class="thinking-dot"></div><div class="thinking-dot"></div><div class="thinking-dot"></div></div><span>Loading...</span></div>
+            </div>
+          </div>
+
+          <div class="card animate-up" style="animation-delay:.18s">
+            <div class="card-header"><span class="card-title">Quick Symptom Check</span></div>
+            <div class="card-body">
+              <p style="font-size:15px;font-weight:500;color:var(--text-dark);margin-bottom:16px">Feeling unwell? Get an instant AI-powered preliminary diagnosis.</p>
+              <button class="btn btn-primary" onclick="navigateTo('checker')">🩺 Start Symptom Check</button>
+              <div style="margin-top:18px;padding:14px;background:rgba(193,18,31,.06);border-radius:10px;border-left:3px solid var(--red-mid)">
+                <div style="font-family:var(--font-body);font-size:11px;font-weight:800;color:var(--red-mid);letter-spacing:.08em;margin-bottom:5px;text-transform:uppercase">Disclaimer</div>
+                <p style="font-size:12px;font-weight:500;color:var(--text-mid);line-height:1.65">This tool is for informational purposes only. It does not replace professional medical advice, diagnosis, or treatment.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card animate-up" style="animation-delay:.26s;margin-top:18px">
+          <div class="card-header"><span class="card-title">Health Tips</span></div>
+          <div class="card-body" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+            <div style="padding:14px;background:rgba(102,155,188,.08);border-radius:10px">
+              <div style="font-size:22px;margin-bottom:7px">💧</div>
+              <div style="font-family:var(--font-display);font-size:15px;font-weight:700;color:var(--blue-deep);margin-bottom:5px">Stay Hydrated</div>
+              <p style="font-size:13px;font-weight:500;color:var(--text-mid)">Drink at least 8 glasses of water daily to support body functions.</p>
+            </div>
+            <div style="padding:14px;background:rgba(193,18,31,.06);border-radius:10px">
+              <div style="font-size:22px;margin-bottom:7px">😴</div>
+              <div style="font-family:var(--font-display);font-size:15px;font-weight:700;color:var(--blue-deep);margin-bottom:5px">Rest Well</div>
+              <p style="font-size:13px;font-weight:500;color:var(--text-mid)">7–9 hours of sleep helps your immune system fight infections.</p>
+            </div>
+            <div style="padding:14px;background:rgba(40,140,80,.06);border-radius:10px">
+              <div style="font-size:22px;margin-bottom:7px">🥗</div>
+              <div style="font-family:var(--font-display);font-size:15px;font-weight:700;color:var(--blue-deep);margin-bottom:5px">Eat Balanced</div>
+              <p style="font-size:13px;font-weight:500;color:var(--text-mid)">Fruits, vegetables, and lean proteins keep your body resilient.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SYMPTOM CHECKER PAGE -->
+      <section class="page-section" id="page-checker">
+        <div class="checker-layout">
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div class="card animate-up">
+              <div class="card-header">
+                <span class="card-title">Select Symptoms</span>
+                <button class="btn btn-ghost btn-sm" onclick="clearSymptoms()">Clear</button>
+              </div>
+              <div class="card-body">
+                <div class="symptom-grid" id="symptomGrid"></div>
+              </div>
+            </div>
+
+            <div class="card animate-up" style="animation-delay:.08s">
+              <div class="card-header"><span class="card-title">Selected Symptoms</span></div>
+              <div class="card-body"><div class="selected-tags" id="selectedTags"></div></div>
+            </div>
+
+            <div class="card animate-up" style="animation-delay:.12s">
+              <div class="card-header">
+                <span class="card-title">📷 Upload Photo</span>
+                <span class="tag tag-blue">Optional</span>
+              </div>
+              <div class="card-body">
+                <div class="photo-drop-area" id="photoDrop">
+                  <input type="file" id="photoInput" accept="image/*"/>
+                  <div class="photo-icon">📸</div>
+                  <div class="photo-label">CLICK OR DRAG TO UPLOAD SYMPTOM PHOTO</div>
+                  <div style="font-size:11px;font-weight:500;color:rgba(0,48,73,.4);margin-top:5px">JPG, PNG · Rash, swelling, skin changes</div>
+                </div>
+                <div class="photo-preview" id="photoPreview">
+                  <img id="previewImg" alt="Uploaded symptom photo"/>
+                  <div style="font-size:12px;font-weight:600;color:var(--blue-mid);margin-top:7px">✓ Photo uploaded</div>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" style="width:100%;padding:15px;font-size:14px;justify-content:center" onclick="runDiagnosis()">
+              🧬 Analyze Symptoms
+            </button>
+          </div>
+
+          <div>
+            <div class="card animate-up" style="animation-delay:.1s;position:sticky;top:70px">
+              <div class="card-header">
+                <span class="card-title">AI Diagnosis Result</span>
+                <span class="tag tag-blue">Groq + Knowledge Base</span>
+              </div>
+              <div class="card-body" id="resultArea">
+                <div class="result-placeholder">
+                  <div class="result-placeholder-icon">🩺</div>
+                  <span>Select symptoms and click Analyze</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HISTORY PAGE -->
+      <section class="page-section" id="page-history">
+        <div class="card animate-up">
+          <div class="card-header">
+            <span class="card-title">Medical History</span>
+            <button class="btn btn-danger btn-sm" onclick="clearHistory()">🗑 Clear All</button>
+          </div>
+          <div class="card-body">
+            <div id="historyEmpty" class="hidden" style="font-size:13px;font-weight:600;color:rgba(0,48,73,.4);padding:30px 0;text-align:center">
+              No diagnoses yet. Use the Symptom Checker to get started.
+            </div>
+            <div style="overflow-x:auto">
+              <table class="history-table">
+                <thead><tr>
+                  <th>Date & Time</th><th>Diagnosis</th><th>Symptoms</th>
+                  <th>Severity</th><th>Confidence</th><th>Source</th><th></th>
+                </tr></thead>
+                <tbody id="historyTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ADMIN PAGE -->
+      <section class="page-section" id="page-admin">
+        <div class="stats-grid">
+          <div class="stat-card animate-up">
+            <div class="stat-icon stat-icon-blue">📊</div>
+            <div class="stat-value" id="adminTotalDiagnoses">—</div>
+            <div class="stat-label">Total Diagnoses</div>
+          </div>
+          <div class="stat-card animate-up" style="animation-delay:.08s">
+            <div class="stat-icon stat-icon-red">🚨</div>
+            <div class="stat-value" id="adminCritical">—</div>
+            <div class="stat-label">Critical Cases</div>
+          </div>
+          <div class="stat-card animate-up" style="animation-delay:.16s">
+            <div class="stat-icon stat-icon-cream">⚠️</div>
+            <div class="stat-value" id="adminHighRisk">—</div>
+            <div class="stat-label">High Risk</div>
+          </div>
+        </div>
+
+        <div class="admin-grid">
+          <div class="card animate-up">
+            <div class="card-header"><span class="card-title">Diagnosis Breakdown</span></div>
+            <div class="card-body" id="diagnosisBreakdown">
+              <div class="ai-thinking"><div class="thinking-dots"><div class="thinking-dot"></div><div class="thinking-dot"></div><div class="thinking-dot"></div></div><span>Loading...</span></div>
+            </div>
+          </div>
+          <div class="card animate-up" style="animation-delay:.1s">
+            <div class="card-header"><span class="card-title">Recent Logins</span></div>
+            <div class="card-body" style="overflow-x:auto">
+              <table class="history-table">
+                <thead><tr><th>Time</th><th>User</th><th>IP</th><th>Status</th></tr></thead>
+                <tbody id="loginLogsTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card animate-up" style="animation-delay:.2s">
+          <div class="card-header"><span class="card-title">System Info</span></div>
+          <div class="card-body" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px">
+            <div><div style="font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--blue-mid);margin-bottom:5px;text-transform:uppercase">Backend</div><div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--blue-deep)">Flask + Python</div><div style="font-size:12px;font-weight:500;color:var(--text-mid)">OOP Architecture</div></div>
+            <div><div style="font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--blue-mid);margin-bottom:5px;text-transform:uppercase">AI Model</div><div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--blue-deep)">Groq LLaMA 3</div><div style="font-size:12px;font-weight:500;color:var(--text-mid)">Free tier API</div></div>
+            <div><div style="font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--blue-mid);margin-bottom:5px;text-transform:uppercase">Database</div><div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--blue-deep)">PostgreSQL</div><div style="font-size:12px;font-weight:500;color:var(--text-mid)">Supabase hosted</div></div>
+            <div><div style="font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--blue-mid);margin-bottom:5px;text-transform:uppercase">Auth</div><div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--blue-deep)">Bcrypt + Session</div><div style="font-size:12px;font-weight:500;color:var(--text-mid)">Flask-Login</div></div>
+          </div>
+          <div style="margin-top:18px;border-top:1px solid rgba(102,155,188,.15);padding-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-danger btn-sm" onclick="adminClearAll()">🗑 Clear All History</button>
+            <button class="btn btn-ghost btn-sm" onclick="loadAdminPanel()">🔄 Refresh</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

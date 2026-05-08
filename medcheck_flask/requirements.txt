@@ -1,0 +1,10 @@
+flask
+flask-sqlalchemy
+flask-bcrypt
+flask-login
+flask-cors
+sqlalchemy
+psycopg2-binary
+groq
+python-dotenv
+gunicorn
